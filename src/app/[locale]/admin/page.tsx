@@ -6,6 +6,7 @@ import { articleRepository } from "@/infrastructure/repositories/json-article.re
 import { CATEGORIES_META } from "@/domain/entities/article";
 import { PUBLISHING_SLOTS } from "@/application/use-cases/publish-scheduler.usecase";
 import { DashboardOperations } from "@/components/DashboardOperations";
+import { EditorialReviewActions } from "@/components/EditorialReviewActions";
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 import { Link } from "@/i18n/navigation";
 import {
@@ -55,7 +56,7 @@ export default async function AdminDashboardPage({
   const articles = await articleRepository.getAllArticles();
 
   const published = articles.filter((a) => a.status === "published");
-  const scheduled = articles.filter((a) => a.status === "scheduled");
+  const scheduled = articles.filter((a) => a.status !== "published");
 
   const totalViews = articles.reduce((acc, curr) => acc + (curr.viewCount || 0), 0);
   const totalReadingTime = published.reduce((acc, curr) => {
@@ -266,17 +267,29 @@ export default async function AdminDashboardPage({
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      {art.status === "published" ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                          <span>{t("publishedBadge")}</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold text-[11px]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                          <span>{t("scheduledBadge")}</span>
-                        </span>
-                      )}
+                      <div className="space-y-1">
+                        {art.status === "published" ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            <span>{t("publishedBadge")}</span>
+                          </span>
+                        ) : art.status === "scheduled" ? (
+                          <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold text-[11px]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                            <span>{t("scheduledBadge")}</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 font-semibold text-[11px]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
+                            <span>{t("draftBadge")}</span>
+                          </span>
+                        )}
+                        {art.editorialReview && (
+                          <span className="block text-[10px] text-emerald-600 dark:text-emerald-400">
+                            {t("reviewedBadge")}: {art.editorialReview.reviewerName}
+                          </span>
+                        )}
+                      </div>
                     </td>
 
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -307,17 +320,21 @@ export default async function AdminDashboardPage({
                     </td>
 
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                      {art.status === "published" ? (
+                      <div className="flex flex-col items-end gap-2">
                         <Link
-                          href={`/article/${art.slug}`}
+                          href={art.status === "published" ? `/article/${art.slug}` : `/admin/articles/${art.id}`}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 font-semibold text-[11px] transition"
                         >
-                          <span>{t("viewArticle")}</span>
+                          <span>{art.status === "published" ? t("viewArticle") : t("previewArticle")}</span>
                           <ExternalLink className="h-3 w-3" />
                         </Link>
-                      ) : (
-                        <span className="text-zinc-400 text-[11px] italic font-medium">{t("releaseQueue")}</span>
-                      )}
+                        <EditorialReviewActions
+                          articleId={art.id}
+                          status={art.status}
+                          hasReview={Boolean(art.editorialReview)}
+                          locale={locale}
+                        />
+                      </div>
                     </td>
                   </tr>
                 );

@@ -82,7 +82,7 @@ export async function GET(request: Request) {
   } else if (harvestResult?.reason === "synthesis_failed") {
     message = `Scheduler executed (${result.publishedCount} published). Live RSS synthesis failed temporarily.`;
   } else if (harvestedArticle) {
-    message = `Scheduler executed (${result.publishedCount} published). Harvested "${harvestedArticle.translations.en.title}" (${harvestedArticle.status}).`;
+    message = `Scheduler executed (${result.publishedCount} published). Draft created: "${harvestedArticle.translations.en.title}". Editorial approval is required before publication.`;
   }
 
   return NextResponse.json({

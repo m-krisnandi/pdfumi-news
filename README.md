@@ -20,12 +20,11 @@ Portal berita global multibahasa (**Bahasa Indonesia, English, 日本語**) berk
 4. **Google AdSense Ready**:
    - Wadah iklan responsif dengan rasio aspek tereservasi (*anti-CLS*).
    - Terintegrasi dengan root domain `pdfumi.com`.
-5. **Jadwal Publikasi Otomatis (Scheduler)**:
-   - Terbagi dalam 3 slot emas pembaca:
-     - **Morning Briefing** (07:00 WIB / 09:00 JST)
-     - **Lunchtime Digest** (12:00 WIB / 14:00 JST)
-     - **Evening Deep Dive** (19:00 WIB / 21:00 JST)
-   - Webhook API endpoint: `GET /api/cron/publish?key=CRON_SECRET`.
+5. **Draft & Review Editorial**:
+   - Artikel hasil riset selalu disimpan sebagai **draft privat**, tidak langsung tayang atau diterbitkan oleh cron.
+   - Admin dapat membaca preview privat, memeriksa sumber, menyetujui artikel dengan nama reviewer, atau mengembalikannya ke draft.
+   - Slot referensi pembaca: **Morning Briefing** (07:00 WIB), **Lunchtime Digest** (12:00 WIB), dan **Evening Deep Dive** (19:00 WIB).
+   - Webhook scheduler/harvester: `GET /api/cron/publish` dengan Bearer `CRON_SECRET` atau sesi admin yang valid.
 6. **SEO & Google News Ready**:
    - Otomatis menghasilkan sitemap XML (`/sitemap.xml`) dan `robots.txt`.
    - Schema JSON-LD `NewsArticle` terstruktur di setiap artikel.
@@ -76,7 +75,7 @@ npm run dev
 
 `.env.local` sudah diabaikan Git. Jangan memasukkan API key ke source code atau mengunggahnya ke repository. Untuk produksi Docker Compose, gunakan file `.env` di VPS atau environment variable pada shell deployment karena Compose membaca variabel substitusi dari `.env`/shell, bukan dari `.env.local`.
 
-Alur riset artikel baru: **RSS → Exa `/search` (`objective` + `contents.highlights`) → filter sumber independen → Gemini → atribusi 2–3 sumber**. Exa membantu pengumpulan bukti, tetapi artikel tetap memerlukan pemeriksaan fakta dan review editor sebelum publikasi.
+Alur riset artikel baru: **RSS → Exa `/search` (`objective` + `contents.highlights`) → filter sumber independen → Gemini → draft privat → preview dan persetujuan editor → publikasi dengan atribusi 2–3 sumber**. Exa membantu pengumpulan bukti, tetapi artikel tetap memerlukan pemeriksaan fakta dan review editor sebelum publikasi. Persetujuan dicatat melalui `POST /api/admin/articles/[id]` dan tidak tersedia tanpa sesi admin.
 
 Buka peramban di:
 - **Indonesia**: [http://localhost:3008/id](http://localhost:3008/id)

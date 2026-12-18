@@ -72,7 +72,7 @@ export class JsonArticleRepository implements IArticleRepository {
 
   async getArticleBySlug(slug: string): Promise<Article | null> {
     this.loadFromFile();
-    const found = this.articles.find((a) => a.slug === slug);
+    const found = this.articles.find((a) => a.slug === slug && a.status === "published");
     return found || null;
   }
 

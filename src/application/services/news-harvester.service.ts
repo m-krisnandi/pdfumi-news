@@ -390,6 +390,9 @@ export function getNextDailySlotTarget(
     if (a.status === "scheduled") {
       return (a.scheduledAt || "").slice(0, 10) === todayDateStr;
     }
+    if (a.status === "draft") {
+      return (a.createdAt || "").slice(0, 10) === todayDateStr;
+    }
     return false;
   }).length;
 
@@ -717,7 +720,7 @@ export class NewsHarvesterService {
       id: `art-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       slug,
       category: candidateItem.feed.category,
-      status: slotTarget.shouldPublishNow ? "published" : "scheduled",
+      status: "draft",
       featured: false,
       coverImage: {
         url: finalCoverUrl,
@@ -785,7 +788,7 @@ export class NewsHarvesterService {
         },
       },
       scheduledAt: slotTarget.slotTime.toISOString(),
-      publishedAt: slotTarget.shouldPublishNow ? now.toISOString() : undefined,
+      publishedAt: undefined,
       viewCount: 0,
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),

@@ -40,11 +40,18 @@ export interface LocalizedArticleContent {
   readingTimeMinutes: number;
 }
 
+export interface EditorialReview {
+  reviewerName: string;
+  reviewedAt: string;
+  notes?: string;
+}
+
 export interface Article {
   id: string;
   slug: string;
   category: ArticleCategory;
   status: PublicationStatus;
+  editorialReview?: EditorialReview;
   featured: boolean;
   coverImage: {
     url: string;
