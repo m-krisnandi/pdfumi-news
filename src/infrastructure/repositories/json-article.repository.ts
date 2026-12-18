@@ -141,6 +141,7 @@ export class JsonArticleRepository implements IArticleRepository {
       }
     } catch (err) {
       console.error("[JsonArticleRepository] Failed to persistToFile:", err);
+      throw err;
     }
   }
 }

@@ -75,6 +75,8 @@ npm run dev
 
 `.env.local` sudah diabaikan Git. Jangan memasukkan API key ke source code atau mengunggahnya ke repository. Untuk produksi Docker Compose, gunakan file `.env` di VPS atau environment variable pada shell deployment karena Compose membaca variabel substitusi dari `.env`/shell, bukan dari `.env.local`.
 
+Container berjalan non-root sebagai `${HOST_UID:-1000}:${HOST_GID:-1001}` agar bind-mount `src/infrastructure/data` tetap dapat ditulis oleh proses penyimpanan artikel. Sesuaikan `HOST_UID` dan `HOST_GID` di `.env` dengan pemilik direktori data pada host. Kegagalan persistensi sekarang dilempar sebagai error agar tidak pernah dilaporkan sebagai artikel yang berhasil dibuat.
+
 Alur riset artikel baru: **RSS → Exa `/search` (`objective` + `contents.highlights`) → filter sumber independen → Gemini → draft privat → preview dan persetujuan editor → publikasi dengan atribusi 2–3 sumber**. Exa membantu pengumpulan bukti, tetapi artikel tetap memerlukan pemeriksaan fakta dan review editor sebelum publikasi. Persetujuan dicatat melalui `POST /api/admin/articles/[id]` dan tidak tersedia tanpa sesi admin.
 
 Buka peramban di:
