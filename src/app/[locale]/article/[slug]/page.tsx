@@ -6,6 +6,7 @@ import { articleRepository } from "@/infrastructure/repositories/json-article.re
 import { GetNewsUseCase } from "@/application/use-cases/get-news.usecase";
 import { CATEGORIES_META } from "@/domain/entities/article";
 import { SourceVerificationBox } from "@/components/SourceVerificationBox";
+import { PdfumiToolsBanner } from "@/components/PdfumiToolsBanner";
 import { ResearchStudyBox } from "@/components/ResearchStudyBox";
 import { AdSensePlaceholder } from "@/components/AdSensePlaceholder";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -264,6 +265,9 @@ export default async function ArticleDetailPage({
             keyFindingLabel={t("keyFinding")}
           />
         )}
+
+        {/* Contextual tools from the main PDFumi product */}
+        <PdfumiToolsBanner locale={locale as Locale} />
 
         {/* Multi-Source Attribution & Verification Box */}
         <SourceVerificationBox
