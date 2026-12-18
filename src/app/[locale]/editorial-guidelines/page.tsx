@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { ShieldCheck, BookCheck } from "lucide-react";
+import { BookCheck } from "lucide-react";
 
 export default async function EditorialGuidelinesPage({
   params,
@@ -34,14 +34,14 @@ export default async function EditorialGuidelinesPage({
       <div className="space-y-6 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
-            {isJa ? "1. 二重ファクトチェックの義務化" : isId ? "1. Verifikasi Fakta Primer Wajib" : "1. Mandatory Multi-Source Corroboration"}
+            {isJa ? "1. 一次情報源の厳格な検証と出典明記" : isId ? "1. Verifikasi Fakta & Atribusi Sumber Primer" : "1. Strict Fact Verification & Primary Attribution"}
           </h2>
           <p>
             {isJa
-              ? "単一の情報源に基づく報道は行いません。最低2〜3社の独立した国際通信社（ロイター、AP通信、ブルームバーグ、NHK等）によってクロス検証された情報のみを記事化します。"
+              ? "すべての記事は、BBC News、ScienceDaily、Ars Technica、Natureなど検証済みの国際報道機関および学術メディアの一次資料に基づき事実確認を行い、すべての出典URLを明記して読者が原文を確認できるようにしています。"
               : isId
-              ? "Kami tidak pernah menerbitkan berita berdasarkan klaim sepihak. Setiap artikel wajib diverifikasi silang dari minimal 2-3 kantor berita internasional terpercaya."
-              : "We never publish based on single unverified claims. Every factual report is cross-referenced against 2-3 verified international press agencies."}
+              ? "Setiap berita melalui verifikasi fakta dari media internasional dan portal sains kredibel (seperti BBC News, ScienceDaily, Ars Technica, dan Nature), disertai tautan rujukan langsung agar pembaca dapat menelusuri sumber primer secara terbuka."
+              : "Every report undergoes factual verification against reputable international news and scientific sources (including BBC News, ScienceDaily, Ars Technica, and Nature), with direct source attribution links provided for reader verification."}
           </p>
         </section>
 
@@ -51,10 +51,10 @@ export default async function EditorialGuidelinesPage({
           </h2>
           <p>
             {isJa
-              ? "科学、健康、技術分野の報道では、査読済み学術誌（Nature、Science、The Lancet等）の論文データを明記し、読者が一次情報源を検証できるようにします。"
+              ? "科学、健康、技術分野の報道では、研究機関や査読済み学術誌（Nature、The Lancet、IEEE等）の発表データのみを根拠とし、根拠のない数値や研究の捏造を厳格に禁止しています。"
               : isId
-              ? "Dalam liputan sains, teknologi, dan kesehatan, setiap laporan menyertakan kutipan resmi dari jurnal ilmiah peer-reviewed (Nature, The Lancet, IEEE) untuk menjamin transparansi data."
-              : "For scientific and medical reports, we anchor claims to peer-reviewed literature with direct DOI or journal citations."}
+              ? "Dalam liputan sains, teknologi, dan kesehatan, referensi studi hanya dicantumkan apabila benar-benar bersumber dari riset universitas atau jurnal ilmiah terverifikasi (Nature, The Lancet, IEEE) tanpa klaim yang dibuat-buat."
+              : "For scientific and medical reports, study citations are strictly anchored to verified university research or peer-reviewed literature reported in the source documentation."}
           </p>
         </section>
 

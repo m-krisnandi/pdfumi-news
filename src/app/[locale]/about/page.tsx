@@ -41,14 +41,14 @@ export default async function AboutPage({
             <ShieldCheck className="h-5 w-5" />
           </div>
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
-            {isJa ? "多角的ファクト検証" : isId ? "Verifikasi Multi-Sumber Ketat" : "Multi-Source Verification"}
+            {isJa ? "厳選された一次情報源の検証" : isId ? "Verifikasi Sumber Terpercaya" : "Verified Source Attribution"}
           </h2>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {isJa
-              ? "すべての報道は、ロイター、AP通信、NHK等の主要通信社から事実を抽出し、著作権法に準拠した変革的総合編集を行っています。"
+              ? "すべての記事は、BBC News、ScienceDaily、Ars Technica、Natureなどの国際的な報道機関や研究機関の一次情報に基づき、著作権に準拠した独自の分析編集を行っています。"
               : isId
-              ? "Setiap artikel disintesis secara legal dari 2-3 kantor berita primer dunia untuk menjamin akurasi mutlak dan integritas hak cipta."
-              : "Every report is cross-verified across 2-3 verified international press wires to eliminate misinformation and uphold journalistic rigor."}
+              ? "Setiap artikel disintesis secara orisinal dari laporan lembaga berita serta portal sains kredibel seperti BBC News, ScienceDaily, Ars Technica, dan Nature dengan atribusi sumber yang transparan."
+              : "Every report is originally synthesized from reputable international journalism and scientific outlets including BBC News, ScienceDaily, Ars Technica, and Nature with transparent source attribution."}
           </p>
         </div>
 
@@ -61,10 +61,10 @@ export default async function AboutPage({
           </h2>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {isJa
-              ? "Nature、The Lancet、IEEEなどの査読済み学術誌に掲載された研究データを直接引用し、憶測を排した客観的インサイトを提供します。"
+              ? "Nature、ScienceDaily、大学研究機関などで発表された研究データを明記し、憶測を排した客観的インサイトを提供します。"
               : isId
-              ? "Klaim ilmiah diperkuat oleh rujukan jurnal bereputasi tinggi (Nature, Lancet, IEEE) untuk memberikan edukasi objektif bagi publik."
-              : "All scientific assertions are anchored to peer-reviewed trials from Nature, The Lancet, and IEEE to deliver transparent insights."}
+              ? "Klaim ilmiah merujuk langsung pada riset yang dipublikasikan oleh lembaga universitas dan jurnal bereputasi (Nature, Lancet, IEEE) untuk memberikan edukasi objektif bagi publik."
+              : "Scientific claims reference verified university and journal findings (such as Nature, The Lancet, and IEEE) whenever cited in primary reporting."}
           </p>
         </div>
       </div>

@@ -10,7 +10,39 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "pdfumi.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.pdfumi.com",
+      },
+      {
+        protocol: "https",
+        hostname: "ichef.bbci.co.uk",
+      },
+      {
+        protocol: "https",
+        hostname: "www.sciencedaily.com",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.arstechnica.net",
+      },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+      },
+      {
+        protocol: "https",
+        hostname: "media.springernature.com",
       },
     ],
   },

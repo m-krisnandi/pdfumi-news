@@ -1,6 +1,7 @@
 import { Article, ArticleCategory } from "@/domain/entities/article";
 import { IArticleRepository } from "@/domain/repositories/article.repository";
 import { Locale } from "@/i18n/config";
+import { deduplicateArticles, findDuplicateArticle } from "@/lib/article-dedup";
 import rawArticles from "../data/articles.json";
 import fs from "fs";
 import path from "path";
@@ -10,7 +11,7 @@ export class JsonArticleRepository implements IArticleRepository {
   private filePath: string;
 
   constructor() {
-    this.articles = rawArticles as Article[];
+    this.articles = deduplicateArticles(rawArticles as Article[]);
     this.filePath = path.join(process.cwd(), "src/infrastructure/data/articles.json");
     this.loadFromFile();
   }
@@ -21,7 +22,7 @@ export class JsonArticleRepository implements IArticleRepository {
         const content = fs.readFileSync(this.filePath, "utf8");
         const parsed = JSON.parse(content);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          this.articles = parsed;
+          this.articles = deduplicateArticles(parsed);
         }
       }
     } catch (err) {
@@ -100,6 +101,17 @@ export class JsonArticleRepository implements IArticleRepository {
     if (idx >= 0) {
       this.articles[idx] = article;
     } else {
+      // Strictly reject near-duplicate / already-published topics
+      const duplicate = findDuplicateArticle(
+        {
+          ...article,
+          sourceUrls: (article.sources || []).map((s) => s.url).filter(Boolean),
+        },
+        this.articles
+      );
+      if (duplicate) {
+        return duplicate;
+      }
       this.articles.unshift(article);
     }
 
@@ -123,7 +135,9 @@ export class JsonArticleRepository implements IArticleRepository {
         if (!fs.existsSync(dir)) {
           fs.mkdirSync(dir, { recursive: true });
         }
-        fs.writeFileSync(this.filePath, JSON.stringify(this.articles, null, 2), "utf8");
+        const cleaned = deduplicateArticles(this.articles);
+        this.articles = cleaned;
+        fs.writeFileSync(this.filePath, JSON.stringify(cleaned, null, 2), "utf8");
       }
     } catch (err) {
       console.error("[JsonArticleRepository] Failed to persistToFile:", err);

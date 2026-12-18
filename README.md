@@ -9,9 +9,10 @@ Portal berita global multibahasa (**Bahasa Indonesia, English, 日本語**) berk
 1. **Multibahasa Penuh (i18n)**:
    - Bahasa Indonesia (`/id`), Global English (`/en`), dan 日本語 (`/ja`).
    - Tag `hreflang` otomatis dan kanonikal untuk mencegah penalti duplikat konten.
-2. **Karya Transformatif & Bebas Hak Cipta**:
-   - Aturan verifikasi minimal 2-3 sumber independen terpercaya (Reuters, AP, NHK, BBC, Jurnal Sains).
-   - Kotak transparansi atribusi sumber (*Source Verification Box*) dan skor kredibilitas.
+2. **Riset Multi-Sumber Berbantuan Exa**:
+   - Setiap kandidat berita RSS ditelusuri kembali melalui Exa `/search` dengan *highlights* untuk mencari sumber independen dan konteks primer.
+   - Artikel baru tidak dibuat jika tidak ada sumber independen yang dapat digunakan; sumber yang ditemukan diteruskan ke Gemini dan dicantumkan pada artikel.
+   - Kotak transparansi atribusi sumber (*Source Verification Box*). Skor kredibilitas hanya ditampilkan jika tersedia, bukan dibuat dari peringkat pencarian.
    - Kotak rujukan riset ilmiah (*Peer-Reviewed Study*) dan perenungan hikmah/dalil kontekstual.
 3. **Desain Swiss Minimalist (UI UX Pro Max)**:
    - Tipografi editorial berbobot, ramah mobile, kontras tinggi WCAG.
@@ -68,8 +69,14 @@ pdfumi-news/
 ```bash
 cd pdfumi-news
 npm install
+cp .env.example .env.local
+# Isi EXA_API_KEY, GEMINI_API_KEY, dan kredensial admin di .env.local
 npm run dev
 ```
+
+`.env.local` sudah diabaikan Git. Jangan memasukkan API key ke source code atau mengunggahnya ke repository. Untuk produksi Docker Compose, gunakan file `.env` di VPS atau environment variable pada shell deployment karena Compose membaca variabel substitusi dari `.env`/shell, bukan dari `.env.local`.
+
+Alur riset artikel baru: **RSS → Exa `/search` (`objective` + `contents.highlights`) → filter sumber independen → Gemini → atribusi 2–3 sumber**. Exa membantu pengumpulan bukti, tetapi artikel tetap memerlukan pemeriksaan fakta dan review editor sebelum publikasi.
 
 Buka peramban di:
 - **Indonesia**: [http://localhost:3008/id](http://localhost:3008/id)
@@ -124,6 +131,7 @@ Jadwalkan eksekusi publikasi otomatis setiap jam:
 # Buka crontab
 crontab -e
 
-# Tambahkan baris ini (mengecek setiap jam di menit ke-0):
-0 * * * * curl -s "http://127.0.0.1:3008/api/cron/publish?key=pdfumi-news-secure-cron-2026" > /dev/null 2>&1
+# Tambahkan baris ini (mengecek setiap jam di menit ke-0).
+# File .env di VPS harus berisi CRON_SECRET yang kuat dan tidak dibagikan.
+0 * * * * cd /var/www/pdfumi-news && . ./.env && curl -s -H "Authorization: Bearer $CRON_SECRET" "http://127.0.0.1:3008/api/cron/publish?harvest=true" > /dev/null 2>&1
 ```

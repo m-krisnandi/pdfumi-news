@@ -60,17 +60,17 @@ export default async function HomePage({
     locale: locale as Locale,
   });
 
-  const currentPage = Math.max(1, parseInt(page || "1", 10) || 1);
   const PAGE_SIZE = 6;
+  const parsedPage = parseInt(page || "1", 10) || 1;
+  const nonLeadArticles = articles.slice(1);
+  const totalPages = Math.max(1, Math.ceil(nonLeadArticles.length / PAGE_SIZE));
+  const currentPage = Math.min(totalPages, Math.max(1, parsedPage));
 
   // On page 1, lead article is featured prominently.
   // Grid displays subsequent 6 items.
   // On page > 1, grid displays items cleanly without repeating lead banner.
   const isFirstPage = currentPage === 1;
   const leadArticle = isFirstPage ? articles[0] : null;
-
-  const nonLeadArticles = articles.slice(1);
-  const totalPages = Math.max(1, Math.ceil(nonLeadArticles.length / PAGE_SIZE));
 
   const startIdx = (currentPage - 1) * PAGE_SIZE;
   const sideArticles = nonLeadArticles.slice(startIdx, startIdx + PAGE_SIZE);
@@ -80,10 +80,10 @@ export default async function HomePage({
     : null;
 
   return (
-    <div className="space-y-10 sm:space-y-12 pb-12">
+    <div className="space-y-10 sm:space-y-12 pb-12 min-w-0">
       {/* Lead Story Hero Layout — Entire Card Clickable (Page 1 Only) */}
       {leadArticle && leadContent && (
-        <section className="group relative grid gap-8 lg:grid-cols-12 items-center rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8 overflow-hidden shadow-xs hover:shadow-md hover:border-teal-500/40 transition-all cursor-pointer">
+        <section className="group relative grid gap-6 lg:gap-8 lg:grid-cols-12 items-center rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-8 overflow-hidden shadow-xs hover:shadow-md hover:border-teal-500/40 transition-all cursor-pointer">
           {/* Full-Card Clickable Link Overlay */}
           <Link
             href={`/article/${leadArticle.slug}`}
@@ -91,10 +91,10 @@ export default async function HomePage({
             aria-label={leadContent.title}
           />
 
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-center gap-2">
+          <div className="lg:col-span-7 space-y-4 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-red-500/10 px-2.5 py-0.5 text-xs font-bold text-red-600 dark:text-red-400">
-                <Flame className="h-3.5 w-3.5" />
+                <Flame className="h-3.5 w-3.5 shrink-0" />
                 {t("breaking")}
               </span>
               <span className="text-xs text-zinc-400">•</span>
@@ -103,13 +103,13 @@ export default async function HomePage({
               </span>
               {leadArticle.researchStudy && (
                 <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 text-xs">
-                  <BookOpen className="h-3.5 w-3.5" />
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
                   <span>{t("studyIncluded")}</span>
                 </span>
               )}
             </div>
 
-            <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-tight group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+            <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-tight group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors break-words">
               {leadContent.title}
             </h1>
 
@@ -129,7 +129,7 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative aspect-16/10 rounded-2xl overflow-hidden shadow-inner bg-zinc-100 dark:bg-zinc-800">
+          <div className="lg:col-span-5 relative aspect-16/10 w-full rounded-2xl overflow-hidden shadow-inner bg-zinc-100 dark:bg-zinc-800">
             <Image
               src={leadArticle.coverImage.url}
               alt={leadArticle.coverImage.alt}
@@ -143,8 +143,8 @@ export default async function HomePage({
       )}
 
       {/* Latest Stories Grid */}
-      <section className="space-y-6">
-        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
+      <section className="space-y-6 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-4">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
             {t("latestTitle")} {currentPage > 1 && <span className="text-sm font-normal text-zinc-500">({tPag("page")} {currentPage})</span>}
           </h2>

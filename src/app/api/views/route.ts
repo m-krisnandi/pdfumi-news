@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { cookies, headers } from "next/headers";
 import { articleRepository } from "@/infrastructure/repositories/json-article.repository";
+import { verifyAdminSessionToken } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
     // 1. Check if the viewer is an authenticated admin — do NOT count admin views
     const cookieStore = await cookies();
     const adminSession = cookieStore.get("pdfumi_admin_session");
-    if (adminSession?.value === "authenticated") {
+    if (verifyAdminSessionToken(adminSession?.value)) {
       return NextResponse.json({ success: true, message: "Admin view ignored" });
     }
 

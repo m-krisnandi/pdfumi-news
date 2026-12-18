@@ -11,7 +11,11 @@ services:
       NODE_ENV: production
       PORT: 3008
       NEXT_PUBLIC_SITE_URL: https://news.pdfumi.com
-      CRON_SECRET: ${CRON_SECRET:-pdfumi-news-secure-cron-2026}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET}
+      EXA_API_KEY: ${EXA_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-4-hydrogen}
     volumes:
       - ./src/infrastructure/data:/app/src/infrastructure/data
     deploy:

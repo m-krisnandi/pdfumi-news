@@ -1,3 +1,4 @@
+import { verifyAdminSessionToken } from "@/lib/admin-auth";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cookies } from "next/headers";
 import { Locale } from "@/i18n/config";
@@ -44,7 +45,7 @@ export default async function AdminDashboardPage({
   // Authentication Check
   const cookieStore = await cookies();
   const session = cookieStore.get("pdfumi_admin_session");
-  const isAuthenticated = session?.value === "authenticated";
+  const isAuthenticated = verifyAdminSessionToken(session?.value);
 
   if (!isAuthenticated) {
     return <AdminLoginForm />;

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { generateAdminSessionToken, verifyAdminPassword } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
@@ -14,12 +15,13 @@ export async function POST(request: Request) {
     }
 
     if (action === "login") {
-      const expectedPassword = process.env.ADMIN_PASSWORD || "pdfumi-admin-2026";
-      if (!password || password !== expectedPassword) {
+      if (!password || !verifyAdminPassword(password)) {
         return NextResponse.json({ error: "Invalid admin passphrase" }, { status: 401 });
       }
 
-      cookieStore.set("pdfumi_admin_session", "authenticated", {
+      const sessionToken = generateAdminSessionToken();
+
+      cookieStore.set("pdfumi_admin_session", sessionToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",

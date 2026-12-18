@@ -13,7 +13,7 @@ export interface SourceReference {
   publisher: string;
   publishedAt?: string;
   isPrimary: boolean;
-  credibilityScore: number; // 1-100
+  credibilityScore?: number; // Optional editorial score; never inferred from search ranking
 }
 
 export interface ResearchCitation {

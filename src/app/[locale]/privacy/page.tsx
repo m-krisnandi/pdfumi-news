@@ -60,11 +60,31 @@ export default async function PrivacyPage({
             {isJa ? "3. お問い合わせ" : isId ? "3. Pertanyaan Mengenai Privasi" : "3. Privacy Contact"}
           </h2>
           <p>
-            {isJa
-              ? "プライバシーに関するお問い合わせは、privacy@pdfumi.com までご連絡ください。"
-              : isId
-              ? "Jika Anda memiliki pertanyaan mengenai kebijakan privasi ini, silakan hubungi kami melalui privacy@pdfumi.com."
-              : "For any inquiries regarding data protection, please contact privacy@pdfumi.com."}
+            {isJa ? (
+              <>
+                プライバシーに関するお問い合わせは、{" "}
+                <a href="mailto:support@pdfumi.com" className="text-teal-600 dark:text-teal-400 hover:underline font-medium">
+                  support@pdfumi.com
+                </a>{" "}
+                までご連絡ください。
+              </>
+            ) : isId ? (
+              <>
+                Jika Anda memiliki pertanyaan mengenai kebijakan privasi ini, silakan hubungi kami melalui{" "}
+                <a href="mailto:support@pdfumi.com" className="text-teal-600 dark:text-teal-400 hover:underline font-medium">
+                  support@pdfumi.com
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                For any inquiries regarding data protection, please contact{" "}
+                <a href="mailto:support@pdfumi.com" className="text-teal-600 dark:text-teal-400 hover:underline font-medium">
+                  support@pdfumi.com
+                </a>
+                .
+              </>
+            )}
           </p>
         </section>
       </div>

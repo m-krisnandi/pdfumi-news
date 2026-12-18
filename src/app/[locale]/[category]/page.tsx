@@ -60,14 +60,15 @@ export default async function CategoryPage({
     locale: locale as Locale,
   });
 
-  const currentPage = Math.max(1, parseInt(page || "1", 10) || 1);
   const PAGE_SIZE = 6;
   const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
+  const parsedPage = parseInt(page || "1", 10) || 1;
+  const currentPage = Math.min(totalPages, Math.max(1, parsedPage));
   const startIdx = (currentPage - 1) * PAGE_SIZE;
   const paginatedArticles = articles.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
-    <div className="space-y-8 pb-12">
+    <div className="space-y-8 pb-12 min-w-0">
       <div className="space-y-3 border-b border-zinc-200 dark:border-zinc-800 pb-6">
         <Link
           href="/"

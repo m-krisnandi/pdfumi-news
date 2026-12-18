@@ -5,7 +5,7 @@ export function SourceVerificationBox({
   sources,
   titleText,
   descText,
-  badgeText = "100% Fact-Checked & Attributed",
+  badgeText = "Sources & Attribution",
 }: {
   sources: SourceReference[];
   titleText: string;
@@ -48,10 +48,12 @@ export function SourceVerificationBox({
               <p className="text-[10px] text-zinc-500 truncate">{src.publisher}</p>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-                <Award className="h-3 w-3" />
-                {src.credibilityScore}%
-              </span>
+              {typeof src.credibilityScore === "number" && (
+                <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <Award className="h-3 w-3" />
+                  {src.credibilityScore}%
+                </span>
+              )}
               <ExternalLink className="h-3.5 w-3.5 text-zinc-400 group-hover:text-teal-500 transition" />
             </div>
           </a>

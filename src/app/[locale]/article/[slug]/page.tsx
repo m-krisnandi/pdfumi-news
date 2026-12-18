@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Locale } from "@/i18n/config";
@@ -13,6 +14,46 @@ import { ViewTracker } from "@/components/ViewTracker";
 import { Clock, Calendar, ArrowLeft, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+
+function renderArticleContent(markdown: string): ReactNode[] {
+  const blocks: ReactNode[] = [];
+  let paragraphLines: string[] = [];
+  let blockIndex = 0;
+
+  const flushParagraph = () => {
+    const text = paragraphLines.join(" ").trim();
+    if (text) {
+      blocks.push(
+        <p key={`paragraph-${blockIndex++}`} className="leading-relaxed">
+          {text}
+        </p>
+      );
+    }
+    paragraphLines = [];
+  };
+
+  for (const rawLine of markdown.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (line.startsWith("### ")) {
+      flushParagraph();
+      blocks.push(
+        <h3
+          key={`heading-${blockIndex++}`}
+          className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mt-8 mb-3"
+        >
+          {line.slice(4).trim()}
+        </h3>
+      );
+    } else if (!line) {
+      flushParagraph();
+    } else {
+      paragraphLines.push(line);
+    }
+  }
+
+  flushParagraph();
+  return blocks;
+}
 
 export async function generateMetadata({
   params,
@@ -209,23 +250,7 @@ export default async function ArticleDetailPage({
 
         {/* Main Body Content */}
         <div className="prose dark:prose-invert max-w-none text-zinc-800 dark:text-zinc-200 text-sm sm:text-base leading-relaxed space-y-6">
-          {content.content.split("\n\n").map((para, i) => {
-            if (para.startsWith("### ")) {
-              return (
-                <h3
-                  key={i}
-                  className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mt-8 mb-3"
-                >
-                  {para.replace("### ", "")}
-                </h3>
-              );
-            }
-            return (
-              <p key={i} className="leading-relaxed">
-                {para}
-              </p>
-            );
-          })}
+          {renderArticleContent(content.content)}
         </div>
 
         {/* Research Study Citation & Universal Wisdom Box */}

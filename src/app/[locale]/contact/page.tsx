@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { Mail, MessageSquare, Send } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export default async function ContactPage({
   params,
@@ -34,10 +34,25 @@ export default async function ContactPage({
       <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 space-y-4">
         <div className="space-y-1">
           <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-            {isJa ? "公式メールアドレス" : isId ? "Email Resmi Redaksi" : "Direct Email Desk"}
+            {isJa ? "公式メールアドレス" : isId ? "Email Resmi Redaksi & Dukungan" : "Official Support & Editorial Email"}
           </span>
-          <p className="text-base font-bold text-teal-600 dark:text-teal-400">
-            editorial@pdfumi.com
+          <p className="text-base font-bold">
+            <a
+              href="mailto:support@pdfumi.com"
+              className="text-teal-600 dark:text-teal-400 hover:underline"
+            >
+              support@pdfumi.com
+            </a>
+          </p>
+          <p className="text-xs text-zinc-500">
+            {isJa
+              ? "運営管理窓口: "
+              : isId
+              ? "Kontak administrasi & kemitraan: "
+              : "Administration & partnership desk: "}
+            <a href="mailto:admin@pdfumi.com" className="text-teal-600 dark:text-teal-400 hover:underline">
+              admin@pdfumi.com
+            </a>
           </p>
         </div>
         <div className="space-y-1 pt-3 border-t border-zinc-100 dark:border-zinc-800">
