@@ -52,6 +52,7 @@ export interface Article {
   category: ArticleCategory;
   status: PublicationStatus;
   editorialReview?: EditorialReview;
+  generationMethod?: "ai-assisted";
   featured: boolean;
   coverImage: {
     url: string;

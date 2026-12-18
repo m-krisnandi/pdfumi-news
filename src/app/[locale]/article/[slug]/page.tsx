@@ -127,6 +127,21 @@ export default async function ArticleDetailPage({
   const categoryMeta = CATEGORIES_META[article.category];
   const catName = categoryMeta ? (categoryMeta.name[locale as Locale] || categoryMeta.name.en) : article.category;
   const copiedNotification = locale === "id" ? "Tautan berhasil disalin!" : locale === "ja" ? "リンクをコピーしました" : "Link copied to clipboard!";
+  const reviewedByText = article.editorialReview
+    ? `${
+        article.generationMethod === "ai-assisted"
+          ? locale === "id"
+            ? "Disusun dengan bantuan AI, ditinjau oleh"
+            : locale === "ja"
+              ? "AI支援で作成し、レビュー担当"
+              : "Prepared with AI assistance and reviewed by"
+          : locale === "id"
+            ? "Ditinjau oleh"
+            : locale === "ja"
+              ? "レビュー担当"
+              : "Reviewed by"
+      } ${article.editorialReview.reviewerName}`
+    : null;
 
   // Resolve caption based on locale or fallback to string
   const captionText =
@@ -148,6 +163,14 @@ export default async function ArticleDetailPage({
       name: "Pdfumi News Editorial Bureau",
       url: "https://news.pdfumi.com",
     },
+    ...(article.editorialReview
+      ? {
+          reviewedBy: {
+            "@type": "Person",
+            name: article.editorialReview.reviewerName,
+          },
+        }
+      : {}),
     publisher: {
       "@type": "Organization",
       name: "Pdfumi Global News",
@@ -215,7 +238,7 @@ export default async function ArticleDetailPage({
               </span>
               <span className="flex items-center gap-1.5 text-teal-600 dark:text-teal-400 font-medium">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                <span>{article.sources.length} {tHome("sourcesUnit")}</span>
+                <span>{reviewedByText || `${article.sources.length} ${tHome("sourcesUnit")}`}</span>
               </span>
             </div>
 

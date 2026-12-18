@@ -721,6 +721,7 @@ export class NewsHarvesterService {
       slug,
       category: candidateItem.feed.category,
       status: "draft",
+      generationMethod: "ai-assisted",
       featured: false,
       coverImage: {
         url: finalCoverUrl,
